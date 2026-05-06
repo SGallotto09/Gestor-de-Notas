@@ -1,0 +1,402 @@
+:root {
+    --padding-contenedores: 5px 20px 5px 20px;
+
+    --color-fondo-general-oscuro: #0f172a;
+    --color-fondo-general-claro: #f1f5f9; 
+    --color-fondo-general: var(--color-fondo-general-oscuro);
+
+    --color-fondo-contenedores-oscuro: #1f2937;
+    --color-fondo-contenedores-claro: #ffffff;
+    --color-fondo-contenedores: var(--color-fondo-contenedores-oscuro);
+
+    --color-fondo-inputs-oscuro: #1e293b;
+    --color-fondo-inputs-claro: #f8fafc;
+    --color-fondo-inputs: var(--color-fondo-inputs-oscuro);
+
+    --color-bordes-inputs-oscuro: 1px solid #838990;
+    --color-bordes-inputs-claro: 1px solid #cbd5e1;
+    --color-bordes-inputs: var(--color-bordes-inputs-oscuro);
+
+    --color-letra-inputs-claro: white;
+    --color-letra-inputs-oscuro: #0f172a;   
+    --color-letra-inputs: var(--color-letra-inputs-claro);
+    
+    --color-letra-placeholder: #94a3b8;
+
+    --bordes-radius: 10px;   
+
+    --sombra-botones-oscuro: 0px 5px 10px rgba(167, 167, 167, 0.413);
+    --sombra-botones-oscuro-nota: 0px 5px 10px rgba(7, 7, 7, 0.413);
+    --sombra-botones-claro: 0px 5px 10px rgba(0, 0, 0, 0.08);
+    --sombra-botones-claro-nota: 0px 5px 10px rgba(0, 0, 0, 0.12);
+
+    --transition-tema-pagina: all 0.5s ease;
+
+    --color-icono-btnTema-oscuro: black;
+    --color-icono-btnTema-claro: white;
+    --color-icono-btnTema: var(--color-icono-btnTema-claro);
+    --color-icono-btnTema-hover: var(--color-icono-btnTema-oscuro);
+
+    --background-btnTema: var(--color-fondo-contenedores);
+    --background-btnTema-hover: var(--color-fondo-contenedores-claro);
+
+    --color-fondo-nota-claro: #e5e7eb;
+    --color-fondo-nota-oscuro: #0f172a;
+    --color-fondo-nota: var(--color-fondo-nota-claro);
+
+    --color-borde-nota-oscuro: 2px solid black;
+    --color-borde-nota-claro: 2px solid rgb(255, 255, 255);
+    --color-borde-nota: var(--color-borde-nota-oscuro);
+
+    --color-letra-nota-claro: var(--color-letra-inputs-claro);
+    --color-letra-nota-oscuro: var(--color-letra-inputs-oscuro);
+    --color-letra-nota: var(--color-letra-nota-claro):
+} 
+
+* {
+    transition: var(--transition-tema-pagina);
+}
+
+body {
+    font-family: sans-serif;
+    background-color: var(--color-fondo-general);
+}
+
+.contenedor-general {
+    display: grid;
+    grid-template-areas:'header'
+                        'contenedor-agregar-nota'
+                        'contenedor-notas'
+                        'footer';
+    
+    grid-template-columns: 100%;
+    grid-template-rows: auto auto auto auto;
+    gap: 10px;
+
+    background-color: var(--color-fondo-general);
+    justify-content: center;
+
+    padding: var(--padding-contenedores);  
+    border-radius: var(--bordes-radius);
+}
+
+.header {
+    background-color: var(--color-fondo-general);
+    grid-area: header;
+    height: auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.fa-book {
+    background: linear-gradient(135deg, #8b5cf6, #3b82f6);
+    border-radius: var(--bordes-radius);
+    padding: 10px;
+    margin-right: 20px;
+}
+
+.header h1 {
+    color: var(--color-letra-inputs);
+}
+
+.btnTema {
+    width: 40px;
+    height: auto;
+    background-color: var(--background-btnTema);
+    color: var(--color-icono-btnTema);
+    padding: 10px;
+    border-radius: 40px;
+    border: none;
+}
+
+.btnTema:hover {
+    background-color: var(--background-btnTema-hover);
+    color: var(--color-icono-btnTema-hover);
+    box-shadow: var(--sombra-botones-oscuro);
+    transition: 0.2s;
+    cursor: pointer;
+}
+
+.contenedor-agregar-nota {
+    background-color: var(--color-fondo-contenedores);
+    grid-area: contenedor-agregar-nota;
+
+    padding: 0px 30px 0px 30px;
+    border: var(--color-bordes-inputs);
+    border-radius: var(--bordes-radius);
+}
+
+.contenedor-agregar-nota form {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+}
+
+.contenedor-agregar-nota h2 {
+    color: var(--color-letra-inputs);
+}
+
+#txtTitulo {
+    height: 40px;
+    background-color: var(--color-fondo-inputs);
+    border: var(--color-bordes-inputs);
+    border-radius: var(--bordes-radius);
+
+    padding: 10px;
+    color: var(--color-letra-inputs);
+    font-size: 20px;
+}
+
+#txtTitulo::placeholder {
+    color: var(--color-letra-placeholder);
+}
+
+#txtDescripcion {
+    height: 100px;
+
+    background-color: var(--color-fondo-inputs);
+    border: var(--color-bordes-inputs);
+    border-radius: var(--bordes-radius);
+    
+    padding: 10px;
+    color: var(--color-letra-inputs);
+    font-size: 20px;
+}
+
+#txtDescripcion::placeholder {
+    color: var(--color-letra-placeholder);
+}
+
+#btnAgregarNota {
+    justify-self: end;
+    background-color: lightskyblue;
+    border: none;
+    border-radius: var(--bordes-radius);
+    padding: 5px 10px 5px 10px;
+    margin-bottom: 10px;
+}
+
+#btnAgregarNota:hover {
+    background-color: white;
+    box-shadow: var(--sombra-botones-oscuro);
+    transition: 0.1s;
+    cursor: pointer;
+}
+
+.fa-plus {
+    padding: 5px 5px 5px 0px;
+}
+
+.contenedor-notas {
+    grid-area: contenedor-notas;
+    overflow: hidden;
+    display: grid;
+    grid-template-areas:'contenedor-filtro-notas'
+                        'contenedor-resumen-notas';
+    grid-template-columns: 1fr;
+    border: var(--color-bordes-inputs);
+    border-radius: var(--bordes-radius);
+}
+
+.contenedor-filtros-notas {
+    background-color: var(--color-fondo-contenedores);
+    grid-area: contenedor-filtro-notas;
+
+    display: flex;
+    flex-wrap: wrap;
+
+    padding: 10px 5px 10px 5px;
+}
+
+.input-con-icono {
+    width: 100%;
+    max-width: 500px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    overflow: hidden;
+    border: var(--color-bordes-inputs);
+    border-radius: var(--bordes-radius);
+}
+
+.fa-magnifying-glass {
+    background-color: var(--color-fondo-inputs);
+    color: var(--color-letra-inputs);
+    padding: 10px 10px 10px 10px;
+    cursor: pointer;
+}
+
+.input-buscar-notas {
+    flex: 1;
+}
+
+#txtBuscarNotas {
+    width: 100%;
+    background-color: var(--color-fondo-inputs);
+    color: var(--color-letra-inputs);
+    border: none;
+    outline: none;
+    padding: 10px 0px 10px 0px;
+}
+
+#txtBuscarNotas::placeholder {
+    color: var(--color-letra-placeholder);
+}
+
+.botonBuscarNota {
+    margin-left: 10px;
+    align-content: center;
+}
+
+#btnBuscarNota {
+    padding: 5px;
+    border: none;
+    border-radius: 10px;
+    background-color: lightskyblue;
+}
+
+#btnBuscarNota:hover {
+    background-color: white;
+    box-shadow: var(--sombra-botones-oscuro);
+    transition: 0.1s;
+    cursor: pointer;
+}
+
+#boton-filtro-notas {
+    background-color: var(--color-bordes-inputs-oscuro);
+    color: var(--color-letra-inputs);
+    border: var(--color-bordes-inputs);
+    border-radius: var(--bordes-radius);
+    padding: 8px 12px;
+    cursor: pointer;
+}
+
+.contadorNotas {
+    margin-left: auto;
+    align-content: center;
+}
+
+#totalNotas {
+    background-color: var(--color-fondo-inputs);
+    color: var(--color-letra-inputs);
+    border: var(--color-bordes-inputs);
+    border-radius: var(--bordes-radius);
+    padding: 10px;
+}
+
+.contenedor-resumen-notas {
+    background-color: var(--color-fondo-contenedores);
+    grid-area: contenedor-resumen-notas;
+    padding: 10px 5px 10px 5px;
+}
+
+.nota {
+    height: auto;
+
+    display: grid;
+    grid-template-areas: 'icono datos botones';
+    grid-template-columns: 5% 87% 10%;
+
+    background-color: var(--color-fondo-nota);
+    border: var(--color-borde-nota);
+    border-radius: var(--bordes-radius);
+    padding: 10px 25px 10px 25px;
+}
+
+.icono-nota {
+    grid-area: icono;
+    justify-content: center;   
+}
+
+.icono-nota h1 {
+    margin: 0 auto; 
+}
+
+.fa-file {
+    background-color: green;
+    color: white;
+    padding: 15px;
+    border-radius: var(--bordes-radius);
+}
+
+.datos-nota {
+    grid-area: datos;
+    max-width: 600px;
+}
+
+.datos-nota h2 {
+    color: var(--color-letra-nota);
+    margin: 0 auto;
+    font-size: 22px;
+    padding-bottom: 3px;
+}
+
+.datos-nota p {
+    color: var(--color-letra-nota);
+    margin: 0 auto;
+    font-size: 14px;
+    padding-bottom: 5px;
+}
+
+.botones-nota {
+    grid-area: botones;
+    align-content: center;
+}
+
+#btnEditarNota {
+    width: 50px;
+    height: 50px;
+    margin-right: 5px;
+    border: 1px solid #d1d5db;
+    border-radius: var(--bordes-radius);
+}
+
+#btnEditarNota:hover {
+    border: none;
+    background-color: black;
+    color: white;
+    transition: 0.2s;
+    box-shadow: var(--sombra-botones-oscuro-nota);
+    cursor: pointer;
+}
+
+.fa-pen {
+    font-size: 20px;
+}
+
+#btnEliminarNota {
+    width: 50px;
+    height: 50px;
+
+    margin-left: 5px;
+    background-color: red;
+    border: none;
+    border-radius: var(--bordes-radius);
+}
+
+#btnEliminarNota:hover {
+    background-color: rgb(183, 1, 1);
+    color: black;
+    box-shadow: var(--sombra-botones-oscuro-nota);
+    transition: 0.2s;
+    cursor: pointer;
+}
+
+.fa-trash {
+    font-size: 20px;
+    color: white;
+}
+
+.footer {
+    grid-area: footer;
+
+    background-color: var(--color-fondo-contenedores);
+    border: var(--color-bordes-inputs);
+    border-radius: var(--bordes-radius);
+    color: var(--color-letra-inputs);
+    text-align: center;
+    padding: var(--padding-contenedores);
+}
+

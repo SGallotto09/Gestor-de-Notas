@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styless.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script src="script.js"></script>
+    <title>Gestor de notas</title>
+</head>
+<body>
+    <div class="contenedor-general">
+        <div class="header">
+            <h1><i class="fa-solid fa-book"></i>Mis Notas</h1>  
+            <button type="button" class="btnTema" id="btnTema"><i class="fa-solid fa-sun"></i></button>
+        </div>
+
+        <div class="contenedor-agregar-nota">
+            <h2>Nueva nota</h2>
+            <form class="form-notas">
+                <input type="text" placeholder="Titulo de la nota..." id="txtTitulo">
+                <input type="text" placeholder="Escribe tu nota aqui..." id="txtDescripcion">
+                <button type="button" id="btnAgregarNota"><i class="fa-solid fa-plus"></i>Agregar nota</button>
+            </form>
+        </div>
+
+        <div class="contenedor-notas">
+            <div class="contenedor-filtros-notas">
+                <div class="input-con-icono">
+                    <div class="icono-lupa">
+                        <i class="fa-solid fa-magnifying-glass" id="iconoBuscarNota"></i>
+                    </div>
+
+                    <div class="input-buscar-notas">    
+                        <input type="text" placeholder="Buscar notas..." id="txtBuscarNotas">
+                    </div>
+                </div>
+                
+                <div class="botonBuscarNota">
+                    <button id="btnBuscarNota">Buscar nota</button>
+                </div>
+                
+                <div class="contadorNotas">
+                    <span id="totalNotas"></span>
+                </div>
+                
+            </div>
+            
+            <div class="contenedor-resumen-notas" id="lista-notas">
+                
+            </div>
+        </div>
+
+        <div class="footer">
+            <h2>Gestor de Notas de YAYU DJ</h2>
+        </div>
+    </div>    
+</body>
+</html>
